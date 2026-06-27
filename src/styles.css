@@ -1,0 +1,144 @@
+@import "tailwindcss" source("../");
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  background: #080b10;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(40, 109, 255, .16), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(255, 138, 55, .12), transparent 30rem),
+    #080b10;
+  font-family: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  content: "";
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transform: translateZ(0);
+}
+
+code {
+  font-family: "Cascadia Code", Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+section {
+  scroll-margin-top: 86px;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.printer-orbit {
+  animation: orbitPulse 7s ease-in-out infinite;
+}
+
+.printer-model {
+  transform-style: preserve-3d;
+  animation: printerFloat 7.5s ease-in-out infinite;
+}
+
+.printer-head {
+  animation: printerHead 4.2s ease-in-out infinite;
+}
+
+.printed-part {
+  animation: printGrow 4.2s ease-in-out infinite;
+}
+
+@keyframes printerFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-28deg) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-16deg) translateY(-18px);
+  }
+}
+
+@keyframes printerHead {
+  0%,
+  100% {
+    transform: translateX(-42px);
+  }
+
+  50% {
+    transform: translateX(54px);
+  }
+}
+
+@keyframes printGrow {
+  0%,
+  100% {
+    transform: scaleY(.78);
+    opacity: .74;
+  }
+
+  50% {
+    transform: scaleY(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    transform: scale(.92);
+    opacity: .72;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .printer-model {
+    scale: .82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
