@@ -30,7 +30,7 @@ export const Route = createFileRoute('/')({
   component: LayerForgeHome,
 })
 
-const navItems = ['Home', 'Services', 'Materials', 'Gallery', 'FAQ', 'Contact']
+const navItems = ['Home', 'Services', 'Materials', 'FAQ', 'Contact']
 
 const services = [
   {
